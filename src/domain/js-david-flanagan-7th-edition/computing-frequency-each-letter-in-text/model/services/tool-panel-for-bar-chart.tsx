@@ -5,7 +5,7 @@ import TableChartIcon from '@mui/icons-material/TableChart';
 import SettingsIcon from '@mui/icons-material/Settings';
 import { ComputesFrequencyEachLetterInTextContext } from '../../context/computes-frequency-each-letter-in-text-context';
 import { TITLES_COMPUTES_FREQUENCY_EACH_LETTER_IN_TEXT } from '../../const/titles';
-import { ModalCommandButtonWrapper } from '../../../../../app-infrastructure/modal-commands/model/modal-command-button-wrapper';
+import { ModalCommandDialogButtonWrapper } from '../../../../../app-infrastructure/modal-commands/model/modal-command-dialog-button-wrapper';
 import {
   SettingControlParametersCommandWrapper,
   ViewTableOfDataCommandWrapper
@@ -42,7 +42,7 @@ const ToolPanelForBarChart: FC = () => {
   return (
     <Box className={classes.tools}>
       <Box>
-        <ModalCommandButtonWrapper
+        <ModalCommandDialogButtonWrapper
           kind='icon-button'
           baseButtonProps={{
             title:
@@ -54,7 +54,7 @@ const ToolPanelForBarChart: FC = () => {
         />
       </Box>
       <Box>
-        <ModalCommandButtonWrapper
+        <ModalCommandDialogButtonWrapper
           kind='icon-button'
           baseButtonProps={{
             title:

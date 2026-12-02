@@ -3,7 +3,7 @@ import type { IEntityMember } from '../../api-platform/app-entities/entity-membe
 import type { TModalCommandDetailDialog } from './t-modal-command-detail-dialog';
 import type { TFormDtoKey } from '../../app-helpers/form-dto-serialization';
 
-export type TModalCommandDescription<T extends IEntityMember> = {
+export type TModalCommandDialogDescription<T extends IEntityMember> = {
   Component: React.FC<TModalCommandDetailDialog<T>>;
   activationMethod: 'one-item' | 'many-items' | 'not-selected';
   apiUrl: string;

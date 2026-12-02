@@ -3,7 +3,7 @@ import { Box, Toolbar, Typography } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import { useStylesDialog } from '../../../app-infrastructure/app-ui/style/style-dialog';
 import { TITLES_SIMPLE_NEWSLETTER_SING_UP } from '../const/titles';
-import { ModalCommandButtonWrapper } from '../../../app-infrastructure/modal-commands/model/modal-command-button-wrapper';
+import { ModalCommandDialogButtonWrapper } from '../../../app-infrastructure/modal-commands/model/modal-command-dialog-button-wrapper';
 import { CreationCommandWrapper } from '../helpers/creation-command-wrapper';
 
 export const SimpleNewsletterSignUpList: FC = () => {
@@ -15,7 +15,7 @@ export const SimpleNewsletterSignUpList: FC = () => {
         className={classes.rootToolbar}
         id='tool-bar-simple-newsletter-sign-up-list-list'
       >
-        <ModalCommandButtonWrapper
+        <ModalCommandDialogButtonWrapper
           kind='icon-button'
           baseButtonProps={{
             title: TITLES_SIMPLE_NEWSLETTER_SING_UP.create,

@@ -1,5 +1,5 @@
 import React, { type FC } from 'react';
-import type { TNestedModalCommandWrapperProps } from '../model/modal-command-button-wrapper';
+import type { TNestedModalCommandDialogWrapperProps } from '../model/modal-command-dialog-button-wrapper';
 import { HeaderOfModalDialog } from '../ui/header-of-modal-dialog';
 import { Box } from '@mui/system';
 import type TUnknownRecord from '../../app-types/t-unknown-record';
@@ -9,8 +9,8 @@ const createNestedModalCommandComponent = <P extends TUnknownRecord>(
   InnerComponent: FC<P>,
   componentName: string,
   innerProps: P
-): FC<TNestedModalCommandWrapperProps> => {
-  const Wrapper: FC<TNestedModalCommandWrapperProps> = ({ onClose }) => {
+): FC<TNestedModalCommandDialogWrapperProps> => {
+  const Wrapper: FC<TNestedModalCommandDialogWrapperProps> = ({ onClose }) => {
     return (
       <>
         <HeaderOfModalDialog

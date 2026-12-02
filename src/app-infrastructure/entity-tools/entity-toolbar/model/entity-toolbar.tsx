@@ -18,13 +18,17 @@ import useEntitySearchParamsInLocalStorage, {
 } from '../../../app-hook-helpers/entity-search-params-in-local-storage.hook';
 import { mutationEntitySelector } from '../../../../redux-toolkit/mutation-entities/mutation-entities-selectors';
 import type { TPopupListRoute } from '../../../get-parameter-popups';
-import { ModalCommandButtonWrapper } from '../../../modal-commands/model/modal-command-button-wrapper';
-import getNestedModalEntityCommand from '../../../modal-commands/get-nested-modal-entity-command';
+import { ModalCommandDialogButtonWrapper } from '../../../modal-commands/model/modal-command-dialog-button-wrapper';
+import getNestedEntityModalDialogCommand from '../../../modal-commands/get-nested-modal-entity-command';
 import useGetPathAndQuery from '../../../../_hooks/get-parameter.hooks/get-path-and-query.hook';
 import buildQueryString from '../../../../_hooks/get-parameter.hooks/helpers/build-query-string';
 import { omitKeys } from '../../../app-helpers/omit-keys';
 import { ENTITY_SEARCH_PARAM_KEY_LIST_MAP } from '../../../get-parameter-popups/entity-list-filter-all-off/const/entity-search-param-key-list-map';
 import { ENTITY_SORT_PARAM_KEY_LIST_MAP } from '../../../get-parameter-popups/entity-list-sort-all-off/const/entity-sort-param-key-list-map';
+import {
+  isEntityToolModalCommandDialog,
+  isEntityToolPopup
+} from '../../entity-tools-types/t-entity-tool-types';
 
 type TEntityToolbarProps = {
   entityNameKey: TEntityNameKeys;
@@ -108,7 +112,7 @@ const EntityToolbar: FC<TEntityToolbarProps> = ({
         Object.entries(entityTools).map((item) => {
           const [toolName, toolPopup] = item;
           if (!isEntityToolName(toolName)) return null;
-          if (toolPopup.toolType === 'popup') {
+          if (isEntityToolPopup(toolPopup)) {
             const checkedQuery =
               (popupCheckQueryToolName.includes(toolName) && clearedQuery) ||
               query;
@@ -128,11 +132,11 @@ const EntityToolbar: FC<TEntityToolbarProps> = ({
               />
             );
           }
-          if (toolPopup.toolType === 'modal-command') {
+          if (isEntityToolModalCommandDialog(toolPopup)) {
             const { title, entityDialogsFieldsKey } = toolPopup.description;
             const uniqueName = `${entityNameKey}-${toolName}`;
             return (
-              <ModalCommandButtonWrapper
+              <ModalCommandDialogButtonWrapper
                 kind='icon-button'
                 key={uniqueName}
                 baseButtonProps={{
@@ -143,7 +147,7 @@ const EntityToolbar: FC<TEntityToolbarProps> = ({
                 }}
                 maxWidth={toolPopup.description.maxWidth}
                 fullWidth={toolPopup.description.fullWidth}
-                NestedComponent={getNestedModalEntityCommand({
+                NestedComponent={getNestedEntityModalDialogCommand({
                   Command: toolPopup.description,
                   componentName: uniqueName,
                   entityNameKey,

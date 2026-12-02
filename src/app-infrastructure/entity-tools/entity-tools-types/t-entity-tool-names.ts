@@ -12,17 +12,18 @@ const popupEntityToolName = getArrayAsStringConst(
   'sortAllOff'
 );
 
-const modalCommandEntityToolName = getArrayAsStringConst('reloadImage');
-
 type TPopupEntityToolName = (typeof popupEntityToolName)[number];
 
-type TModalCommandEntityToolName = (typeof modalCommandEntityToolName)[number];
+const modalCommandDialogEntityToolName = getArrayAsStringConst('reloadImage');
 
-type TEntityToolName = TPopupEntityToolName | TModalCommandEntityToolName;
+type TModalCommandDialogEntityToolName =
+  (typeof modalCommandDialogEntityToolName)[number];
+
+type TEntityToolName = TPopupEntityToolName | TModalCommandDialogEntityToolName;
 
 export default TEntityToolName;
 
-export type { TPopupEntityToolName, TModalCommandEntityToolName };
+export type { TPopupEntityToolName, TModalCommandDialogEntityToolName };
 
 export const isEntityToolName: TypeGuard<TEntityToolName> = (
   value: unknown
@@ -30,7 +31,9 @@ export const isEntityToolName: TypeGuard<TEntityToolName> = (
   return (
     typeof value === 'string' &&
     (popupEntityToolName.includes(value as TPopupEntityToolName) ||
-      modalCommandEntityToolName.includes(value as TModalCommandEntityToolName))
+      modalCommandDialogEntityToolName.includes(
+        value as TModalCommandDialogEntityToolName
+      ))
   );
 };
 

@@ -6,7 +6,7 @@ import {
   keyReloadImageCommandValidationDto,
   type TKeyReloadImageCommandValidationDto,
   type TValueReloadImageCommandValidationDto
-} from './product-in-stores-modal-command';
+} from './product-in-stores-reload-image-modal-command';
 import { imagesUpdateValidationSchema } from './field-validation-schemas';
 
 type TReloadImageCommandDtoValid = Record<

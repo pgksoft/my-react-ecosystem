@@ -5,22 +5,22 @@ import { COLORS } from '../../app-const/colors';
 import type { TBaseCommandButtonProps } from './create-command-button';
 import createCommandButton from './create-command-button';
 
-export type TNestedModalCommandWrapperProps = {
+export type TNestedModalCommandDialogWrapperProps = {
   onClose: () => void;
 };
 
-type TBaseModalCommandButtonWrapperProps = {
+type TBaseModalCommandDialogButtonWrapperProps = {
   fullWidth?: boolean;
   maxWidth?: false | Breakpoint;
-  NestedComponent: React.FC<TNestedModalCommandWrapperProps>;
+  NestedComponent: React.FC<TNestedModalCommandDialogWrapperProps>;
 };
 
-export type TModalCommandButtonWrapperProps =
-  TBaseModalCommandButtonWrapperProps & TBaseCommandButtonProps;
+export type TModalCommandDialogButtonWrapperProps =
+  TBaseModalCommandDialogButtonWrapperProps & TBaseCommandButtonProps;
 
-export const ModalCommandButtonWrapper: FC<TModalCommandButtonWrapperProps> = (
-  props
-) => {
+export const ModalCommandDialogButtonWrapper: FC<
+  TModalCommandDialogButtonWrapperProps
+> = (props) => {
   const { NestedComponent, fullWidth = true, maxWidth = 'md', ...rest } = props;
 
   const [open, setOpen] = useState(false);
