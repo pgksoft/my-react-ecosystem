@@ -7,7 +7,7 @@ import {
   keyReloadImageCommandValidationDto,
   transformReloadImageCommandValidationDtoToDto,
   type TReloadImageCommandValidationDto
-} from '../../entity/product-in-stores-modal-command';
+} from '../../entity/product-in-stores-reload-image-modal-command';
 import useDtoValidation from '../../../../../app-infrastructure/yup/dto-validation.hook';
 import {
   getInitialReloadImageCommandDtoValid,

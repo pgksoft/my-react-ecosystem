@@ -8,7 +8,7 @@ import LIST_DIALOG_DETAIL_ROUTES, {
   isDialogDetailKey,
   type TDialogDetailRoute
 } from '../../get-parameter-popups/dialog-detail/const/dialog-detail-routes';
-import type TModalCommandFormDtoKey from './t-command-form-dto-key';
+import type TModalCommandFormDtoKey from './t-modal-command-form-dto-key';
 
 export type TFormDtoKey =
   | TDialogCreateRoute

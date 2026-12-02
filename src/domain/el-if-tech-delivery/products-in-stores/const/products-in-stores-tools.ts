@@ -12,41 +12,39 @@ import {
 import { ProductInStoresReloadImage } from '../model/modal-commands/product-in-stores-reload-images';
 import { TITLES_DELIVERY_PRODUCTS_IN_STORES } from './titles';
 
-const PRODUCTS_IN_STORES_TOOLS: TEntityToolList = {};
-
-const TEMP = {
+const PRODUCTS_IN_STORES_TOOLS = {
   refresh: {
-    toolType: 'popup',
+    toolType: 'entity-popup',
     popup: LIST_ENTITIES_REFRESH_ROUTES.shopProduct,
     title: TITLES_DELIVERY_PRODUCTS_IN_STORES.refresh
   },
   create: {
-    toolType: 'popup',
+    toolType: 'entity-popup',
     popup: LIST_DIALOG_CREATE_ROUTES.shopProduct,
     title: TITLES_DELIVERY_PRODUCTS_IN_STORES.create
   },
   update: {
-    toolType: 'popup',
+    toolType: 'entity-popup',
     popup: LIST_DIALOG_DETAIL_ROUTES.shopProduct,
     title: TITLES_DELIVERY_PRODUCTS_IN_STORES.update
   },
   remove: {
-    toolType: 'popup',
+    toolType: 'entity-popup',
     popup: LIST_DIALOG_REMOVE_ROUTES.shopProduct,
     title: TITLES_DELIVERY_PRODUCTS_IN_STORES.remove
   },
   filterAllOff: {
-    toolType: 'popup',
+    toolType: 'entity-popup',
     popup: LIST_ENTITIES_FILTER_ALL_OFF_ROUTES.shopProduct,
     title: TITLES_OF_APP.filterAllOff
   },
   sortAllOff: {
-    toolType: 'popup',
+    toolType: 'entity-popup',
     popup: LIST_ENTITIES_SORT_ALL_OFF_ROUTES.shopProduct,
     title: TITLES_OF_APP.sortAllOff
   },
   reloadImage: {
-    toolType: 'modal-command',
+    toolType: 'entity-modal-command-dialog',
     description: {
       Component: ProductInStoresReloadImage,
       activationMethod: 'one-item',
@@ -61,7 +59,5 @@ const TEMP = {
     }
   }
 } as const satisfies TEntityToolList;
-
-Object.assign(PRODUCTS_IN_STORES_TOOLS, TEMP);
 
 export default PRODUCTS_IN_STORES_TOOLS;

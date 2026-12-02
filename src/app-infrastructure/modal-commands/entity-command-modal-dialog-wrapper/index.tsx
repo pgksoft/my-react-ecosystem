@@ -2,7 +2,7 @@ import React, { useCallback, useState, type FC } from 'react';
 import type { IEntityMember } from '../../api-platform/app-entities/entity-member/entity-member';
 import type TEntityNameKeys from '../../api-platform/app-entities/app-entities-types/t-entity-key-names';
 import type { TFormDtoKey } from '../../app-helpers/form-dto-serialization';
-import type { TModalCommandDescription } from '../t-modal-command-dialog/t-modal-command-dialog';
+import type { TModalCommandDialogDescription } from '../t-modal-command-dialog/t-modal-command-dialog-description';
 import { useStylesDialog } from '../../app-ui/style/style-dialog';
 import type TUnknownRecord from '../../app-types/t-unknown-record';
 import useConfirmDialogWrapper from '../../get-parameter-popups/hooks/confirm-dialog-wrapper.hook';
@@ -18,19 +18,16 @@ import EntityMutationAlertDialog from '../../get-parameter-popups/entity-mutatio
 import resolveBaseUrl from '../../api-platform/app-entities/resolve-base-url';
 import { ConfirmDialog } from '../../app-ui/confirm-dialog/confirm-dialog';
 
-export type TEntityCommandModalWrapperProps = {
-  Command: TModalCommandDescription<IEntityMember>;
+export type TEntityCommandModalDialogWrapperProps = {
+  Command: TModalCommandDialogDescription<IEntityMember>;
   entityNameKey: TEntityNameKeys;
   entityDialogsFieldsKey: TFormDtoKey;
   onClose: () => void;
 };
 
-const EntityCommandModalWrapper: FC<TEntityCommandModalWrapperProps> = ({
-  Command,
-  entityNameKey,
-  entityDialogsFieldsKey,
-  onClose
-}) => {
+const EntityCommandModalDialogWrapper: FC<
+  TEntityCommandModalDialogWrapperProps
+> = ({ Command, entityNameKey, entityDialogsFieldsKey, onClose }) => {
   const classes = useStylesDialog();
 
   const [updateDto, setUpdateDto] = useState<TUnknownRecord | FormData | null>(
@@ -132,4 +129,4 @@ const EntityCommandModalWrapper: FC<TEntityCommandModalWrapperProps> = ({
   );
 };
 
-export default EntityCommandModalWrapper;
+export default EntityCommandModalDialogWrapper;

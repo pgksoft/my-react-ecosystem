@@ -1,23 +1,23 @@
 import React, { type FC } from 'react';
-import type { TEntityCommandModalWrapperProps } from '../entity-command-modal-wrapper';
-import type { TNestedModalCommandWrapperProps } from '../model/modal-command-button-wrapper';
-import EntityCommandModalWrapper from '../entity-command-modal-wrapper';
+import type { TEntityCommandModalDialogWrapperProps } from '../entity-command-modal-dialog-wrapper';
+import type { TNestedModalCommandDialogWrapperProps } from '../model/modal-command-dialog-button-wrapper';
+import EntityCommandModalDialogWrapper from '../entity-command-modal-dialog-wrapper';
 
 type TNestedModalEntityCommandOptions = Omit<
-  TEntityCommandModalWrapperProps,
+  TEntityCommandModalDialogWrapperProps,
   'onClose'
 > & { componentName: string };
 
-const getNestedModalEntityCommand = (
+const getNestedEntityModalDialogCommand = (
   options: TNestedModalEntityCommandOptions
-): FC<TNestedModalCommandWrapperProps> => {
+): FC<TNestedModalCommandDialogWrapperProps> => {
   const { Command, entityNameKey, entityDialogsFieldsKey, componentName } =
     options;
-  const NestedModalEntityCommand: FC<TNestedModalCommandWrapperProps> = ({
+  const NestedModalEntityCommand: FC<TNestedModalCommandDialogWrapperProps> = ({
     onClose
   }) => {
     return (
-      <EntityCommandModalWrapper
+      <EntityCommandModalDialogWrapper
         onClose={onClose}
         Command={Command}
         entityNameKey={entityNameKey}
@@ -29,4 +29,4 @@ const getNestedModalEntityCommand = (
   return NestedModalEntityCommand;
 };
 
-export default getNestedModalEntityCommand;
+export default getNestedEntityModalDialogCommand;
