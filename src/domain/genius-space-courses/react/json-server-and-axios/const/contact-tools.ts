@@ -1,6 +1,6 @@
 import { TEntityToolList } from '../../../../../app-infrastructure/entity-tools';
+import { EntityListRefresh } from '../../../../../app-infrastructure/entity-tools/support-modal-commands/direct-command-components/entity-list-refresh';
 import {
-  LIST_ENTITIES_REFRESH_ROUTES,
   LIST_DIALOG_CREATE_ROUTES,
   LIST_DIALOG_DETAIL_ROUTES,
   LIST_DIALOG_REMOVE_ROUTES,
@@ -9,10 +9,13 @@ import {
 import TITLES_CONTACT from './titles';
 
 const CONTACT_TOOLS = {
-  refresh: {
-    toolType: 'entity-popup',
-    popup: LIST_ENTITIES_REFRESH_ROUTES.contact,
-    title: TITLES_CONTACT.refresh
+  'direct-refresh': {
+    toolType: 'entity-direct-command',
+    description: {
+      Component: EntityListRefresh,
+      title: TITLES_CONTACT.refresh,
+      activationMethod: 'not-selected'
+    }
   },
   create: {
     toolType: 'entity-popup',

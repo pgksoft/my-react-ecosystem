@@ -1,22 +1,24 @@
 import React, { useCallback, useState, type FC } from 'react';
-import type { IEntityMember } from '../../api-platform/app-entities/entity-member/entity-member';
-import type TEntityNameKeys from '../../api-platform/app-entities/app-entities-types/t-entity-key-names';
-import type { TFormDtoKey } from '../../app-helpers/form-dto-serialization';
-import type { TModalCommandDialogDescription } from '../t-modal-command-dialog/t-modal-command-dialog-description';
-import { useStylesDialog } from '../../app-ui/style/style-dialog';
-import type TUnknownRecord from '../../app-types/t-unknown-record';
-import useConfirmDialogWrapper from '../../get-parameter-popups/hooks/confirm-dialog-wrapper.hook';
-import useAppDispatch from '../../../store/use-app-dispatch';
-import useAppSelector from '../../../store/use-app-selector';
-import { selectedEntityItemsSelector } from '../../../redux-toolkit/selected-entity-items/selected-entity-items-selectors';
-import formDtoSerialization from '../../app-helpers/form-dto-serialization';
-import { setMutationEntity } from '../../../redux-toolkit/mutation-entities/mutation-entities-slice';
-import type { TModalCommandDetailDialog } from '../t-modal-command-dialog/t-modal-command-detail-dialog';
+import type { IEntityMember } from '../../../api-platform/app-entities/entity-member/entity-member';
+import type TEntityNameKeys from '../../../api-platform/app-entities/app-entities-types/t-entity-key-names';
+import type { TFormDtoKey } from '../../../app-helpers/form-dto-serialization';
+import type {
+  TModalCommandDetailDialog,
+  TModalCommandDialogDescription
+} from '../types/t-modal-command-dialog-description';
+import { useStylesDialog } from '../../../app-ui/style/style-dialog';
+import type TUnknownRecord from '../../../app-types/t-unknown-record';
+import useConfirmDialogWrapper from '../../../get-parameter-popups/hooks/confirm-dialog-wrapper.hook';
+import useAppDispatch from '../../../../store/use-app-dispatch';
+import useAppSelector from '../../../../store/use-app-selector';
+import { selectedEntityItemsSelector } from '../../../../redux-toolkit/selected-entity-items/selected-entity-items-selectors';
+import formDtoSerialization from '../../../app-helpers/form-dto-serialization';
+import { setMutationEntity } from '../../../../redux-toolkit/mutation-entities/mutation-entities-slice';
 import { Box } from '@mui/material';
-import { HeaderOfModalDialog } from '../ui/header-of-modal-dialog';
-import EntityMutationAlertDialog from '../../get-parameter-popups/entity-mutation-alert-dialog/entity-mutation-alert-dialog';
-import resolveBaseUrl from '../../api-platform/app-entities/resolve-base-url';
-import { ConfirmDialog } from '../../app-ui/confirm-dialog/confirm-dialog';
+import { HeaderOfModalDialog } from '../../../modal-commands/ui/header-of-modal-dialog';
+import EntityMutationAlertDialog from '../../../get-parameter-popups/entity-mutation-alert-dialog/entity-mutation-alert-dialog';
+import resolveBaseUrl from '../../../api-platform/app-entities/resolve-base-url';
+import { ConfirmDialog } from '../../../app-ui/confirm-dialog/confirm-dialog';
 
 export type TEntityCommandModalDialogWrapperProps = {
   Command: TModalCommandDialogDescription<IEntityMember>;

@@ -7,17 +7,10 @@ import { TGetParameters } from '../../../_hooks/get-parameter.hooks/get-paramete
 import WITHOUT_DIALOG_PARAMETERS from '../const/without-dialog-parameters';
 import setCascadeReturnParameters from '../helpers/set-cascade-return-parameters';
 import CreateDialogWrapper from '../dialog-create/model/create-dialog-wrapper';
-import EntityListRefreshWrapper from '../entity-list-refresh/model/entity-list-refresh-wrapper';
 import choicePopupDetail from '../dialog-detail/const/choice-popup-detail';
 import DetailDialogWrapper from '../dialog-detail/model/detail-dialog-wrapper';
 import choicePopupRemove from '../dialog-remove/const/choice-popup-remove';
 import RemoveDialogWrapper from '../dialog-remove/model/remove-dialog-wrapper';
-import EntityListFilterAllOffWrapper from '../entity-list-filter-all-off/model/entity-list-filter-all-off-wrapper';
-import EntityListSortAllOffWrapper from '../entity-list-sort-all-off/model/entity-list-sort-all-off-wrapper';
-import {
-  getEntityNameKeyFromListRefreshRoutes,
-  isListRefreshRoute
-} from '../entity-list-refresh/const/list-refresh-routes';
 import {
   getEntityNameKeyFromDialogCreateRoutes,
   isDialogCreateRouter
@@ -30,18 +23,8 @@ import {
   getEntityNameKeyFromDialogRemoveRoutes,
   isDialogRemoveRouter
 } from '../dialog-remove/const/dialog-remove-routes';
-import {
-  getEntityNameKeyFromListFilterAllOffRoutes,
-  isListFilterAllOffRoute
-} from '../entity-list-filter-all-off/const/list-filter-all-off-routes';
-import {
-  getEntityNameKeyFromListSortAllOffRoutes,
-  isListSortAllOffRoute
-} from '../entity-list-sort-all-off/const/list-sort-all-off';
 import buildQueryString from '../../../_hooks/get-parameter.hooks/helpers/build-query-string';
 import { omitKeys } from '../../app-helpers/omit-keys';
-import { ENTITY_SEARCH_PARAM_KEY_LIST_MAP } from '../entity-list-filter-all-off/const/entity-search-param-key-list-map';
-import { ENTITY_SORT_PARAM_KEY_LIST_MAP } from '../entity-list-sort-all-off/const/entity-sort-param-key-list-map';
 import {
   getEntityNameKeyFromPopupListRoutes,
   isPopupListRouter
@@ -169,67 +152,6 @@ const GetParameterPopups = () => {
           entityNameKeyPopup={entityNameKeyPopup}
         />
       </DialogPopupWrapper>
-    );
-  }
-
-  if (isListRefreshRoute(popup)) {
-    const entityNameKeyRefresh = getEntityNameKeyFromListRefreshRoutes(popup);
-    if (!entityNameKeyRefresh) return null;
-    const returnUrl = buildQueryString(pathname, {
-      ...omitKeys(query, WITHOUT_DIALOG_PARAMETERS),
-      ...returnParameters
-    });
-    return (
-      <EntityListRefreshWrapper
-        returnUrl={returnUrl}
-        entityNameKeyRefresh={entityNameKeyRefresh}
-      />
-    );
-  }
-
-  if (isListFilterAllOffRoute(popup)) {
-    const entityNameKeyFilterAllOff =
-      getEntityNameKeyFromListFilterAllOffRoutes(popup);
-    if (!entityNameKeyFilterAllOff) return null;
-    const newQuery = {
-      ...omitKeys(query, [
-        ...ENTITY_SEARCH_PARAM_KEY_LIST_MAP[entityNameKeyFilterAllOff],
-        ...WITHOUT_DIALOG_PARAMETERS
-      ]),
-      ...returnParameters
-    };
-    const returnUrl = buildQueryString(pathname, newQuery);
-
-    return (
-      <EntityListFilterAllOffWrapper
-        returnUrl={returnUrl}
-        newQuery={newQuery}
-        entityNameKeyFilterAllOff={entityNameKeyFilterAllOff}
-        entityPlacement={entityPlacement}
-      />
-    );
-  }
-
-  if (isListSortAllOffRoute(popup)) {
-    const entityNameKeySortAllOff =
-      getEntityNameKeyFromListSortAllOffRoutes(popup);
-    if (!entityNameKeySortAllOff) return null;
-    const newQuery = {
-      ...omitKeys(query, [
-        ...ENTITY_SORT_PARAM_KEY_LIST_MAP[entityNameKeySortAllOff],
-        ...WITHOUT_DIALOG_PARAMETERS
-      ]),
-      ...returnParameters
-    };
-    const returnUrl = buildQueryString(pathname, newQuery);
-
-    return (
-      <EntityListSortAllOffWrapper
-        returnUrl={returnUrl}
-        entityNameKeySortAllOff={entityNameKeySortAllOff}
-        newQuery={newQuery}
-        entityPlacement={entityPlacement}
-      />
     );
   }
 

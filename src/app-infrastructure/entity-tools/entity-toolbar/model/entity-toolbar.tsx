@@ -19,16 +19,19 @@ import useEntitySearchParamsInLocalStorage, {
 import { mutationEntitySelector } from '../../../../redux-toolkit/mutation-entities/mutation-entities-selectors';
 import type { TPopupListRoute } from '../../../get-parameter-popups';
 import { ModalCommandDialogButtonWrapper } from '../../../modal-commands/model/modal-command-dialog-button-wrapper';
-import getNestedEntityModalDialogCommand from '../../../modal-commands/get-nested-modal-entity-command';
+import getNestedEntityModalDialogCommand from '../../support-modal-commands/get-nested-modal-entity-command';
 import useGetPathAndQuery from '../../../../_hooks/get-parameter.hooks/get-path-and-query.hook';
 import buildQueryString from '../../../../_hooks/get-parameter.hooks/helpers/build-query-string';
 import { omitKeys } from '../../../app-helpers/omit-keys';
-import { ENTITY_SEARCH_PARAM_KEY_LIST_MAP } from '../../../get-parameter-popups/entity-list-filter-all-off/const/entity-search-param-key-list-map';
-import { ENTITY_SORT_PARAM_KEY_LIST_MAP } from '../../../get-parameter-popups/entity-list-sort-all-off/const/entity-sort-param-key-list-map';
 import {
+  isEntityToolDirectCommand,
   isEntityToolModalCommandDialog,
   isEntityToolPopup
 } from '../../entity-tools-types/t-entity-tool-types';
+import { ModalCommandDirectButtonWrapper } from '../../../modal-commands/model/modal-command-direct-button-wrapper';
+import getNestedDirectEntityCommand from '../../support-modal-commands/get-nested-direct-entity-command';
+import { ENTITY_SEARCH_PARAM_KEY_LIST_MAP } from '../../../../domain/el-if-tech-delivery/const/entity-search-param-key-list-map';
+import { ENTITY_SORT_PARAM_KEY_LIST_MAP } from '../../../../domain/el-if-tech-delivery/const/entity-sort-param-key-list-map';
 
 type TEntityToolbarProps = {
   entityNameKey: TEntityNameKeys;
@@ -48,33 +51,46 @@ const EntityToolbar: FC<TEntityToolbarProps> = ({
   ];
   const mutation = useAppSelector(mutationEntitySelector)[entityNameKey];
 
-  const { getSearchParams } = useEntitySearchParamsInLocalStorage({
-    entityNameKey,
-    entityPlacement
-  });
-
-  const { getSearchParams: getSortParams } =
-    useEntitySearchParamsInLocalStorage({
-      entityNameKey,
-      kindGetParams: 'sort',
-      entityPlacement
-    });
+  const { getSearchParams, setLocalStorageKey } =
+    useEntitySearchParamsInLocalStorage({});
 
   const selectedCount = useMemo(() => {
     return (selectedEntityItems && selectedEntityItems.length) || 0;
   }, [selectedEntityItems]);
 
   const hasFilters = useMemo(() => {
+    setLocalStorageKey({
+      entityNameKey,
+      entityPlacement,
+      kindGetParams: 'search'
+    });
     const searchParams = getSearchParams();
     return !(Object.keys(searchParams).length === 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [getSearchParams, mutation]);
+  }, [
+    entityNameKey,
+    entityPlacement,
+    getSearchParams,
+    setLocalStorageKey,
+    mutation
+  ]);
 
   const hasSort = useMemo(() => {
-    const sortParams = getSortParams();
+    setLocalStorageKey({
+      entityNameKey,
+      entityPlacement,
+      kindGetParams: 'sort'
+    });
+    const sortParams = getSearchParams();
     return !(Object.keys(sortParams).length === 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [getSearchParams, mutation]);
+  }, [
+    entityNameKey,
+    entityPlacement,
+    getSearchParams,
+    setLocalStorageKey,
+    mutation
+  ]);
 
   const clearedQuery = useMemo(() => {
     return omitKeys(query, [
@@ -112,6 +128,7 @@ const EntityToolbar: FC<TEntityToolbarProps> = ({
         Object.entries(entityTools).map((item) => {
           const [toolName, toolPopup] = item;
           if (!isEntityToolName(toolName)) return null;
+          const key = `${entityNameKey}-${toolName}`;
           if (isEntityToolPopup(toolPopup)) {
             const checkedQuery =
               (popupCheckQueryToolName.includes(toolName) && clearedQuery) ||
@@ -124,21 +141,19 @@ const EntityToolbar: FC<TEntityToolbarProps> = ({
             });
             return (
               <EntityToolPopupIconButton
-                key={`${entityNameKey}-${toolName}`}
+                key={key}
                 title={title}
                 url={url}
                 getIcon={ChoiceEntityToolIcon[toolName]}
                 disabled={buttonDisabledStrategyMap[toolName]}
               />
             );
-          }
-          if (isEntityToolModalCommandDialog(toolPopup)) {
+          } else if (isEntityToolModalCommandDialog(toolPopup)) {
             const { title, entityDialogsFieldsKey } = toolPopup.description;
-            const uniqueName = `${entityNameKey}-${toolName}`;
             return (
               <ModalCommandDialogButtonWrapper
                 kind='icon-button'
-                key={uniqueName}
+                key={key}
                 baseButtonProps={{
                   title,
                   icon: ChoiceEntityToolIcon[toolName](),
@@ -149,9 +164,29 @@ const EntityToolbar: FC<TEntityToolbarProps> = ({
                 fullWidth={toolPopup.description.fullWidth}
                 NestedComponent={getNestedEntityModalDialogCommand({
                   Command: toolPopup.description,
-                  componentName: uniqueName,
+                  componentName: key,
                   entityNameKey,
                   entityDialogsFieldsKey
+                })}
+              />
+            );
+          } else if (isEntityToolDirectCommand(toolPopup)) {
+            const { Component, title } = toolPopup.description;
+            return (
+              <ModalCommandDirectButtonWrapper
+                kind='icon-button'
+                key={key}
+                baseButtonProps={{
+                  title,
+                  icon: ChoiceEntityToolIcon[toolName](),
+                  disabled: buttonDisabledStrategyMap[toolName],
+                  iconColor: 'inherit'
+                }}
+                NestedComponent={getNestedDirectEntityCommand({
+                  Component,
+                  componentName: key,
+                  entityNameKey,
+                  entityPlacement
                 })}
               />
             );

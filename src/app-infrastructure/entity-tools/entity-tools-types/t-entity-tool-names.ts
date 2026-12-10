@@ -2,14 +2,11 @@ import { getArrayAsStringConst } from '../../app-helpers/get-array-as-string-con
 import type TypeGuard from '../../app-types/type-guard';
 
 const popupEntityToolName = getArrayAsStringConst(
-  'refresh',
   'create',
   'update',
   'remove',
   'report',
-  'filterAllOff',
-  'filterSettingsOff',
-  'sortAllOff'
+  'filterSettingsOff'
 );
 
 type TPopupEntityToolName = (typeof popupEntityToolName)[number];
@@ -19,11 +16,27 @@ const modalCommandDialogEntityToolName = getArrayAsStringConst('reloadImage');
 type TModalCommandDialogEntityToolName =
   (typeof modalCommandDialogEntityToolName)[number];
 
-type TEntityToolName = TPopupEntityToolName | TModalCommandDialogEntityToolName;
+const modalCommandDirectEntityToolName = getArrayAsStringConst(
+  'direct-refresh',
+  'direct-filter-all-off',
+  'direct-sort-all-off'
+);
+
+type TModalCommandDirectEntityToolName =
+  (typeof modalCommandDirectEntityToolName)[number];
+
+type TEntityToolName =
+  | TPopupEntityToolName
+  | TModalCommandDialogEntityToolName
+  | TModalCommandDirectEntityToolName;
 
 export default TEntityToolName;
 
-export type { TPopupEntityToolName, TModalCommandDialogEntityToolName };
+export type {
+  TPopupEntityToolName,
+  TModalCommandDialogEntityToolName,
+  TModalCommandDirectEntityToolName
+};
 
 export const isEntityToolName: TypeGuard<TEntityToolName> = (
   value: unknown
@@ -33,6 +46,9 @@ export const isEntityToolName: TypeGuard<TEntityToolName> = (
     (popupEntityToolName.includes(value as TPopupEntityToolName) ||
       modalCommandDialogEntityToolName.includes(
         value as TModalCommandDialogEntityToolName
+      ) ||
+      modalCommandDirectEntityToolName.includes(
+        value as TModalCommandDirectEntityToolName
       ))
   );
 };

@@ -1,6 +1,6 @@
 import React, { type FC } from 'react';
 import type { TEntityCommandModalDialogWrapperProps } from '../entity-command-modal-dialog-wrapper';
-import type { TNestedModalCommandDialogWrapperProps } from '../model/modal-command-dialog-button-wrapper';
+import type { TNestedModalCommandDialogWrapperProps } from '../../../modal-commands/model/modal-command-dialog-button-wrapper';
 import EntityCommandModalDialogWrapper from '../entity-command-modal-dialog-wrapper';
 
 type TNestedModalEntityCommandOptions = Omit<
