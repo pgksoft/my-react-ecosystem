@@ -1,20 +1,23 @@
 import { TITLES_OF_APP } from '../../../../app-infrastructure/app-const/titles-of-app';
 import type { TEntityToolList } from '../../../../app-infrastructure/entity-tools';
+import { EntityListFilterAllOff } from '../../../../app-infrastructure/entity-tools/support-modal-commands/direct-command-components/entity-list-filter-all-off';
+import { EntityListRefresh } from '../../../../app-infrastructure/entity-tools/support-modal-commands/direct-command-components/entity-list-refresh';
+import { EntityListSortAllOff } from '../../../../app-infrastructure/entity-tools/support-modal-commands/direct-command-components/entity-list-sort-all-off';
 import {
   LIST_DIALOG_CREATE_ROUTES,
   LIST_DIALOG_DETAIL_ROUTES,
-  LIST_DIALOG_REMOVE_ROUTES,
-  LIST_ENTITIES_FILTER_ALL_OFF_ROUTES,
-  LIST_ENTITIES_REFRESH_ROUTES,
-  LIST_ENTITIES_SORT_ALL_OFF_ROUTES
+  LIST_DIALOG_REMOVE_ROUTES
 } from '../../../../app-infrastructure/get-parameter-popups';
 import TITLES_DELIVERY_SHOPS from './titles';
 
 const SHOP_TOOLS = {
-  refresh: {
-    toolType: 'entity-popup',
-    popup: LIST_ENTITIES_REFRESH_ROUTES.shop,
-    title: TITLES_DELIVERY_SHOPS.refresh
+  'direct-refresh': {
+    toolType: 'entity-direct-command',
+    description: {
+      Component: EntityListRefresh,
+      title: TITLES_DELIVERY_SHOPS.refresh,
+      activationMethod: 'not-selected'
+    }
   },
   create: {
     toolType: 'entity-popup',
@@ -31,15 +34,21 @@ const SHOP_TOOLS = {
     popup: LIST_DIALOG_REMOVE_ROUTES.shop,
     title: TITLES_DELIVERY_SHOPS.remove
   },
-  filterAllOff: {
-    toolType: 'entity-popup',
-    popup: LIST_ENTITIES_FILTER_ALL_OFF_ROUTES.shop,
-    title: TITLES_OF_APP.filterAllOff
+  'direct-filter-all-off': {
+    toolType: 'entity-direct-command',
+    description: {
+      Component: EntityListFilterAllOff,
+      title: TITLES_OF_APP.filterAllOff,
+      activationMethod: 'not-selected'
+    }
   },
-  sortAllOff: {
-    toolType: 'entity-popup',
-    popup: LIST_ENTITIES_SORT_ALL_OFF_ROUTES.shop,
-    title: TITLES_OF_APP.sortAllOff
+  'direct-sort-all-off': {
+    toolType: 'entity-direct-command',
+    description: {
+      Component: EntityListSortAllOff,
+      title: TITLES_OF_APP.sortAllOff,
+      activationMethod: 'not-selected'
+    }
   }
 } as const satisfies TEntityToolList;
 

@@ -12,7 +12,7 @@ export type TKindGetParams = 'search' | 'sort';
 
 export type TEntityPlacement = 'page' | 'popup';
 
-type TEntitySearchParamsInLocalStorageOptions = {
+export type TEntitySearchParamsInLocalStorageOptions = {
   entityNameKey?: TEntityNameKeys;
   nameParam?: string;
   kindGetParams?: TKindGetParams;

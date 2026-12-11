@@ -13,20 +13,20 @@ export type TBaseCommandButtonProps =
 
 type TCreateCommandButtonOptions = {
   baseCommandButtonProps: TBaseCommandButtonProps;
-  onOpen: () => void;
+  onClick: () => void;
 };
 
 const createCommandButton = ({
   baseCommandButtonProps,
-  onOpen
+  onClick
 }: TCreateCommandButtonOptions): ReactElement => {
   const { kind } = baseCommandButtonProps;
   if (kind === 'icon-button') {
     const { baseButtonProps: baseProps } = baseCommandButtonProps;
-    return <CommandIconButton onClick={onOpen} {...baseProps} />;
+    return <CommandIconButton onClick={onClick} {...baseProps} />;
   }
   const { baseButtonProps: baseProps } = baseCommandButtonProps;
-  return <CommandTextButton onClick={onOpen} {...baseProps} />;
+  return <CommandTextButton onClick={onClick} {...baseProps} />;
 };
 
 export default createCommandButton;

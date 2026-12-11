@@ -44,7 +44,7 @@ export const ModalCommandDialogButtonWrapper: FC<
 
   const commandButton = createCommandButton({
     baseCommandButtonProps: rest,
-    onOpen: handleOpen
+    onClick: handleOpen
   });
 
   return (

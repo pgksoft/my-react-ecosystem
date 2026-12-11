@@ -10,15 +10,15 @@ import IconSortAllOff from '../tool-icons/icon-sort-all-off';
 import IconUpdate from '../tool-icons/icon-update';
 
 const ChoiceEntityToolIcon = {
-  refresh: IconRefresh,
   create: IconCreate,
   update: IconUpdate,
   remove: IconRemove,
   report: IconReport,
-  filterAllOff: IconFilterAllOff,
+  'direct-filter-all-off': IconFilterAllOff,
   filterSettingsOff: IconFilterSettingsOff,
-  sortAllOff: IconSortAllOff,
-  reloadImage: IconReloadImage
+  'direct-sort-all-off': IconSortAllOff,
+  reloadImage: IconReloadImage,
+  'direct-refresh': IconRefresh
 } as const satisfies TChoiceEntityToolIcon;
 
 export default ChoiceEntityToolIcon;

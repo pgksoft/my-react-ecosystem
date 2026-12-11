@@ -1,5 +1,4 @@
 import React, { useCallback, type FC } from 'react';
-import type { TModalCommandDetailDialog } from '../../../../../app-infrastructure/modal-commands/t-modal-command-dialog/t-modal-command-detail-dialog';
 import type { IEntityMember } from '../../../../../app-infrastructure/api-platform/app-entities/entity-member/entity-member';
 import type { TGetInitialValidationDto } from '../../../../../app-infrastructure/yup/types';
 import {
@@ -26,6 +25,7 @@ import toISOStringLocaleTime from '../../../../../app-infrastructure/app-helpers
 import ProductBriefDescription from '../../../product-dic/helpers/product-brief-description';
 import ShopBriefDescription from '../../../shops/ui/shop-brief-description';
 import getPriceToShow from '../../../../../app-infrastructure/app-helpers/get-price-to-show';
+import type { TModalCommandDetailDialog } from '../../../../../app-infrastructure/entity-tools/support-modal-commands/types/t-modal-command-dialog-description';
 
 export const ProductInStoresReloadImage: FC<
   TModalCommandDetailDialog<IEntityMember>

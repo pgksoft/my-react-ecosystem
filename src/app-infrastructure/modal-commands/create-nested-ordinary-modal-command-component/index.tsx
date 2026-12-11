@@ -4,7 +4,7 @@ import { HeaderOfModalDialog } from '../ui/header-of-modal-dialog';
 import { Box } from '@mui/system';
 import type TUnknownRecord from '../../app-types/t-unknown-record';
 
-const createNestedModalCommandComponent = <P extends TUnknownRecord>(
+const createNestedOrdinaryModalCommandComponent = <P extends TUnknownRecord>(
   headerTitle: string,
   InnerComponent: FC<P>,
   componentName: string,
@@ -29,4 +29,4 @@ const createNestedModalCommandComponent = <P extends TUnknownRecord>(
   return Wrapper;
 };
 
-export default createNestedModalCommandComponent;
+export default createNestedOrdinaryModalCommandComponent;

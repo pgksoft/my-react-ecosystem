@@ -14,8 +14,8 @@ const buttonDisabledStrategyRules: Record<
   TEntityToolName,
   TStrategyEvaluator | boolean
 > = {
-  refresh: false,
   create: false,
+  'direct-refresh': false,
   update: (ctx) => {
     return !(ctx.selectedCount === 1);
   },
@@ -25,13 +25,13 @@ const buttonDisabledStrategyRules: Record<
   report: (ctx) => {
     return ctx.selectedCount === 0;
   },
-  filterAllOff: (ctx) => {
+  'direct-filter-all-off': (ctx) => {
     return !ctx.hasFilters;
   },
   filterSettingsOff: (ctx) => {
     return !ctx.hasFilters;
   },
-  sortAllOff: (ctx) => {
+  'direct-sort-all-off': (ctx) => {
     return !ctx.hasSort;
   },
   reloadImage: (ctx) => {
