@@ -67,8 +67,11 @@ const Board: FC = () => {
       <Box
         className={clsx(dialogClasses.boxHeader, dialogClasses.colorPrimary)}
       >
-        <Avatar src={TicTakToeLogo} sx={{ width: '7%', height: '7%' }} />
-        <Typography sx={{ ml: '20%', ...statusFont }}>
+        <Avatar src={TicTakToeLogo} sx={{ width: 64, height: 64 }} />
+        <Typography
+          sx={{ ml: '20%', ...statusFont }}
+          color={(status.state === 'win' && 'success') || 'primary'}
+        >
           {getStatusString(status, currentStep, gameFieldSize)}
         </Typography>
         {status.state === 'play' && currentStep < gameFieldSize && (
