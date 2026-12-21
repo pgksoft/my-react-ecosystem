@@ -9,39 +9,39 @@ export type FlipDirection = 'y' | 'x';
 
 export type FlipIconButtonProps = {
   tooltipProps: Omit<TooltipProps, 'children'>;
-  /** Контролируемое состояние */
+  /** Controlled state */
   checked?: boolean;
-  /** Начальное состояние (неконтролируемое) */
+  /** Initial state (uncontrolled) */
   defaultChecked?: boolean;
-  /** Вызывается при переключении: (event, checked) => void */
+  /** Called when switching: (event, checked) => void */
   onChange?: (
     event:
       | React.MouseEvent<HTMLButtonElement>
       | React.KeyboardEvent<HTMLButtonElement>,
     checked: boolean
   ) => void;
-  /** Иконка для "лицевой" стороны (неперевернутая) */
+  /** Icon for the "front" side (not upside down) */
   frontIcon: React.ReactNode;
-  /** Иконка для "оборотной" стороны (показана после флипа) */
+  /** Icon for the "back" side (shown after the flip) */
   backIcon: React.ReactNode;
-  /** Ось флипа: 'y' (по умолчанию) или 'x' */
+  /** Flip axis: 'y' (default) or 'x' */
   flipDirection?: FlipDirection;
-  /** Длительность анимации в мс */
+  /** Animation duration in ms */
   transitionDuration?: number;
-  /** Размер "контейнера" иконки (px) */
+  /** Icon container size (px) */
   sizePx?: number;
-  /** Стилизация через sx */
+  /** Styling via sx */
   sx?: SxProps<Theme>;
-  /** Дополнительный класс для корня */
+  /** Additional class for root */
   className?: string;
-  /** aria-label для скринридеров (если не указан, используйте aria-labelledby) */
+  /**aria-label for screen readers (if not specified, use aria-labelledby) */
   'aria-label'?: string;
 } & Omit<IconButtonProps, 'onChange'>;
 
 /**
  * FlipIconButton
- * - ForwardRef к корневому IconButton
- * - Поддерживает контролируемое и неконтролируемое использование
+ * - ForwardRef to the root IconButton
+ * - Supports supervised and unsupervised use
  */
 const FlipIconButton = forwardRef<HTMLButtonElement, FlipIconButtonProps>(
   function FlipIconButton(props, ref) {
